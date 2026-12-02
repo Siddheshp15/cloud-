@@ -1,0 +1,21 @@
+name: DevOps CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check Git version
+        run: git --version
+
+      - name: Check HTML file
+        run: test -f index.html
